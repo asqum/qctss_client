@@ -183,3 +183,7 @@ cython_debug/
 # macOS specific files
 .DS_Store
 **/.DS_Store
+
+# Log files
+*.log
+logs/
