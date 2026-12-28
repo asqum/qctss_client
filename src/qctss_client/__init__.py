@@ -14,5 +14,5 @@ from .models import (
     WebSocketMessage,
 )
 
-__version__ = "0.5.1"
+__version__ = "0.5.2"
 SDK_NAME = "qctss-client"
