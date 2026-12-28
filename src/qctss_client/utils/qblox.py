@@ -8,7 +8,7 @@ from importlib.metadata import version as pkg_version
 from ..exceptions import InvalidPackageInfo
 
 QBLOX_MIN_VERSIONS: dict[str, str] = {
-    "qblox-instruments": "1.4.0",
+    "qblox-instruments": "1.4.1",
     "qblox-scheduler": "1.0.0",
 }
 """Minimum versions of the Qblox packages that support the port setting"""
