@@ -4,6 +4,7 @@
 :maxdepth: 1
 
 http
+qblox
 validate
 ```
 
