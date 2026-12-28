@@ -2,8 +2,9 @@
 (`mod:`qctss_client.models.job`)"""
 
 from datetime import datetime
-from typing import Optional, Any
-from pydantic import Field, ConfigDict, model_validator
+from typing import Any, Optional
+
+from pydantic import ConfigDict, Field, model_validator
 
 from .base import BaseModel
 
@@ -83,6 +84,12 @@ class JobStatus(BaseModel):
     )
     port_number: Optional[int] = Field(
         default=None, description="Assigned port number (for running jobs)"
+    )
+    module_base_port: Optional[int] = Field(
+        default=None,
+        description=(
+            "Qblox module base port (slot k -> module_base_port + k); null for non-Qblox"
+        ),
     )
     progress: Optional[float] = Field(
         default=None, ge=0.0, le=100.0, description="Job progress percentage"
