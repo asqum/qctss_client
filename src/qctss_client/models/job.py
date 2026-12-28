@@ -106,3 +106,11 @@ class JobStatus(BaseModel):
     def is_active(self) -> bool:
         """Check if job is actively running"""
         return self.status in {"queued", "running"}
+
+    @property
+    def is_running_on_qblox(self) -> bool:
+        """Check if job is running on a Qblox machine
+
+        The backend sends ``module_base_port`` only for running jobs on Qblox machines.
+        """
+        return self.status == "running" and self.module_base_port is not None

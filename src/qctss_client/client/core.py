@@ -29,6 +29,7 @@ from ..models import (
 )
 from ..websocket_manager import WebSocketManager
 from ..utils import http, validate_job_id
+from ..utils.qblox import warn_incompatible_qblox_packages
 
 logger = logging.getLogger(__name__)
 
@@ -506,6 +507,10 @@ class QCTSSClient:
 
         You can press Ctrl+C to cancel waiting and disconnect.
 
+        When the job runs on a Qblox machine, this method warns with
+        :class:`~qctss_client.exceptions.InvalidPackageInfo` if the installed Qblox packages
+        are missing or older than :const:`~qctss_client.utils.qblox.QBLOX_MIN_VERSIONS`.
+
         Args:
             job_id (int): Job ID to monitor.
             timeout (int):
@@ -567,6 +572,9 @@ class QCTSSClient:
                 )
 
             if isinstance(waiting_monitor.final_status, JobStatus):
+                if waiting_monitor.final_status.is_running_on_qblox:
+                    # Point the warning at the caller of this method
+                    warn_incompatible_qblox_packages(stacklevel=3)
                 return waiting_monitor.final_status
 
             # Check if there was an error during waiting
