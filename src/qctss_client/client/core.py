@@ -350,9 +350,7 @@ class QCTSSClient:
         """
         # Validate job_id
         if not isinstance(job_id, int) or job_id <= 0:
-            raise ValidationError(
-                f"Invalid job_id: {job_id}. Must be positive integer."
-            )
+            raise ValidationError(f"Invalid job_id: {job_id}. Must be positive integer.")
 
         try:
             response_data = self._post(f"/api/jobs/{job_id}/close/")
@@ -405,9 +403,7 @@ class QCTSSClient:
         """
         # Validate job_id
         if not isinstance(job_id, int) or job_id <= 0:
-            raise ValidationError(
-                f"Invalid job_id: {job_id}. Must be positive integer."
-            )
+            raise ValidationError(f"Invalid job_id: {job_id}. Must be positive integer.")
 
         try:
             data = {"reason": reason or "User cancelled job"}
@@ -456,9 +452,7 @@ class QCTSSClient:
         """
         # Validate job_id
         if not isinstance(job_id, int) or job_id <= 0:
-            raise ValidationError(
-                f"Invalid job_id: {job_id}. Must be positive integer."
-            )
+            raise ValidationError(f"Invalid job_id: {job_id}. Must be positive integer.")
 
         # Use WebSocket manager
         try:
@@ -569,8 +563,7 @@ class QCTSSClient:
                 # Timeout occurred
                 self.unsubscribe_job_updates(job_id)
                 raise TimeoutError(
-                    f"Job {job_id} did not reach "
-                    + f"'running' state within {timeout} seconds"
+                    f"Job {job_id} did not reach " + f"'running' state within {timeout} seconds"
                 )
 
             if isinstance(waiting_monitor.final_status, JobStatus):

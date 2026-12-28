@@ -96,19 +96,13 @@ class WebSocketManager:
             except Exception as e:
                 logger.error(f"Error processing message for job {job_id}: {e}")
                 if job_id in self._error_callbacks:
-                    self._error_callbacks[job_id](
-                        WebSocketError(f"Message processing error: {e}")
-                    )
+                    self._error_callbacks[job_id](WebSocketError(f"Message processing error: {e}"))
 
         def on_error(ws: websocket.WebSocketApp, error: str):
             logger.error(f"WebSocket error for job {job_id}: {error}")
-            self._error_callbacks[job_id](
-                WebSocketConnectionError(f"Connection error: {error}")
-            )
+            self._error_callbacks[job_id](WebSocketConnectionError(f"Connection error: {error}"))
 
-        def on_close(
-            ws: websocket.WebSocketApp, close_status_code: int, close_msg: str
-        ):
+        def on_close(ws: websocket.WebSocketApp, close_status_code: int, close_msg: str):
             logger.info(f"WebSocket closed for job {job_id}: {close_status_code}")
             self._cleanup_connection(job_id)
 
@@ -129,9 +123,7 @@ class WebSocketManager:
                 ws.run_forever(ping_interval=30, ping_timeout=10)
             except Exception as e:
                 logger.error(f"WebSocket thread error for job {job_id}: {e}")
-                self._error_callbacks[job_id](
-                    WebSocketConnectionError(f"Thread error: {e}")
-                )
+                self._error_callbacks[job_id](WebSocketConnectionError(f"Thread error: {e}"))
 
         thread = threading.Thread(target=run_websocket, daemon=True)
         self._threads[job_id] = thread
@@ -166,9 +158,7 @@ class WebSocketManager:
                     thread.join(timeout=5.0)
                 except RuntimeError as e:
                     if "cannot join current thread" in str(e):
-                        logger.debug(
-                            f"Cannot join WebSocket thread from itself for job {job_id}"
-                        )
+                        logger.debug(f"Cannot join WebSocket thread from itself for job {job_id}")
                     else:
                         raise
             else:

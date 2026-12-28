@@ -1,4 +1,4 @@
-"""Pydantic data model base class for QCTSS Client SDK. 
+"""Pydantic data model base class for QCTSS Client SDK.
 (`mod:`qctss_client.models.base`)"""
 
 from typing import Any

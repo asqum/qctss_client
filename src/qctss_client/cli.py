@@ -78,14 +78,10 @@ def _handle_list_jobs(args: QCTSSClientCLINameSpace, client: QCTSSClient) -> Non
             "service_name": status.service_name,
             "queue_position": status.queue_position,
             "created_at": (
-                status.created_at.strftime(DATETIME_STR_FORMAT)
-                if status.created_at
-                else None
+                status.created_at.strftime(DATETIME_STR_FORMAT) if status.created_at else None
             ),
             "updated_at": (
-                status.updated_at.strftime(DATETIME_STR_FORMAT)
-                if status.updated_at
-                else None
+                status.updated_at.strftime(DATETIME_STR_FORMAT) if status.updated_at else None
             ),
         }
         for status in statuses
@@ -117,9 +113,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="QCTSS Client Command Line Interface", prog="qctss-client"
     )
-    parser.add_argument(
-        "--version", action="version", version=f"qctss-client {__version__}"
-    )
+    parser.add_argument("--version", action="version", version=f"qctss-client {__version__}")
 
     parser.add_argument("--token", required=True, help="JWT authentication token")
     parser.add_argument("--backend-url", help="Backend API URL (overrides env config)")
@@ -136,9 +130,7 @@ def _build_parser() -> argparse.ArgumentParser:
     close_parser = subparsers.add_parser("close-job", help="Close a job")
     close_parser.add_argument("job_id", type=int, help="Job ID to close")
 
-    monitor_parser = subparsers.add_parser(
-        "monitor-job", help="Monitor job with WebSocket"
-    )
+    monitor_parser = subparsers.add_parser("monitor-job", help="Monitor job with WebSocket")
     monitor_parser.add_argument("job_id", type=int, help="Job ID to monitor")
     monitor_parser.add_argument(
         "--monitor-timeout",
@@ -183,9 +175,7 @@ def main() -> int:
             elif args.command == "monitor-job":
                 # Event to control monitoring
 
-                cli_monitor = CLIJobMonitor(
-                    job_id=args.job_id, timeout=args.monitor_timeout
-                )
+                cli_monitor = CLIJobMonitor(job_id=args.job_id, timeout=args.monitor_timeout)
                 client.subscribe_job_updates(
                     args.job_id,
                     callback=cli_monitor.on_status_update,

@@ -240,9 +240,7 @@ def map_http_error(status_code: int, response_text: str = "") -> QCTSSException:
         # If response is not valid JSON, we can ignore and proceed with the raw text
         error_details = {"response": response_text}
 
-    backend_message = (
-        error_details.pop("error") if "error" in error_details else response_text
-    )
+    backend_message = error_details.pop("error") if "error" in error_details else response_text
 
     if status_code in exception_map:
         exc_class, message, error_code = exception_map[status_code]

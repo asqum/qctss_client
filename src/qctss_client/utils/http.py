@@ -133,9 +133,7 @@ def make_request(
             logger.error("HTTP %s error: %s", response.status_code, response.text)
             raise error
 
-        logger.debug(
-            "Request successful: %s %s -> %s", method, url, response.status_code
-        )
+        logger.debug("Request successful: %s %s -> %s", method, url, response.status_code)
         return response
 
     except requests.exceptions.Timeout as e:

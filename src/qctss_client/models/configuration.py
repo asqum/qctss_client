@@ -295,9 +295,7 @@ class QuantumMachineConfiguration(ConfigurationBase[QuantumMachine]):
         """
         save_dir = self.save_other_info(save_dir, name_of_other_info=name_of_other_info)
         if not self.configuration:
-            warnings.warn(
-                "No configuration available to save.", QCSetupConfigNothingToSaveWarning
-            )
+            warnings.warn("No configuration available to save.", QCSetupConfigNothingToSaveWarning)
             return save_dir
 
         with (save_dir / name_of_state).open("w") as f:
@@ -351,9 +349,7 @@ class QbloxConfiguration(ConfigurationBase[Qblox]):
         """
         save_dir = self.save_other_info(save_dir, name_of_other_info=name_of_other_info)
         if not self.configuration:
-            warnings.warn(
-                "No configuration available to save.", QCSetupConfigNothingToSaveWarning
-            )
+            warnings.warn("No configuration available to save.", QCSetupConfigNothingToSaveWarning)
             return save_dir
 
         with (save_dir / name_of_state).open("w") as f:
@@ -400,9 +396,7 @@ class GeneralConfiguration(ConfigurationBase[General]):
 
         save_dir = self.save_other_info(save_dir, name_of_other_info=name_of_other_info)
         if not self.configuration:
-            warnings.warn(
-                "No configuration available to save.", QCSetupConfigNothingToSaveWarning
-            )
+            warnings.warn("No configuration available to save.", QCSetupConfigNothingToSaveWarning)
             return save_dir
 
         with (save_dir / name_of_config).open("w") as f:
@@ -497,9 +491,7 @@ def handle_url_parse(url: str | None) -> ParseResult | None:
     query_params = dict(parse_qsl(parsed_url.query))
     missing_params = {"page_size"} - set(query_params.keys())
     if missing_params:
-        raise ValueError(
-            f"Missing query parameters: {missing_params}. URL provided: {url}"
-        )
+        raise ValueError(f"Missing query parameters: {missing_params}. URL provided: {url}")
 
     return parsed_url
 
@@ -521,12 +513,8 @@ class ConfigurationsResult(BaseModel):
         description="URL to the previous page of configurations, if any",
     )
 
-    qpu_id: int | None = Field(
-        description="ID of the QPU associated with the configurations"
-    )
-    qpu_name: str | None = Field(
-        description="Name of the QPU associated with the configurations"
-    )
+    qpu_id: int | None = Field(description="ID of the QPU associated with the configurations")
+    qpu_name: str | None = Field(description="Name of the QPU associated with the configurations")
     qcsetup_id: int | None = Field(
         description="ID of the QC setup associated with the configurations"
     )
@@ -561,12 +549,8 @@ class ConfigurationsResult(BaseModel):
 
         next_url_parse = handle_url_parse(response.get("next", None))
         prev_url_parse = handle_url_parse(response.get("previous", None))
-        next_query_params = (
-            dict(parse_qsl(next_url_parse.query)) if next_url_parse else {}
-        )
-        prev_query_params = (
-            dict(parse_qsl(prev_url_parse.query)) if prev_url_parse else {}
-        )
+        next_query_params = dict(parse_qsl(next_url_parse.query)) if next_url_parse else {}
+        prev_query_params = dict(parse_qsl(prev_url_parse.query)) if prev_url_parse else {}
 
         if prev_url_parse is None:
             page = 1
@@ -632,15 +616,12 @@ class ConfigurationsResult(BaseModel):
             scope_of_id = f"qcsetup_id={esc(self.qcsetup_id)}"
             scope_of_func = "get_config_by_qcsetup"
             scope.append(
-                f"<br /><strong>QC setup: {esc(self.qcsetup_name)} "
-                f"({scope_of_id})</strong>"
+                f"<br /><strong>QC setup: {esc(self.qcsetup_name)} ({scope_of_id})</strong>"
             )
         elif self.qpu_name is not None or self.qpu_id is not None:
             scope_of_id = f"qpu_id={esc(self.qpu_id)}"
             scope_of_func = "get_config_by_qpu"
-            scope.append(
-                f"<br /><strong>QPU: {esc(self.qpu_name)} ({scope_of_id})</strong>"
-            )
+            scope.append(f"<br /><strong>QPU: {esc(self.qpu_name)} ({scope_of_id})</strong>")
         else:
             scope_of_id = ""
             scope_of_func = ""
@@ -679,17 +660,12 @@ class ConfigurationsResult(BaseModel):
         header = "".join(f"<th>{label}</th>" for _, label in columns)
         rows = "".join(
             "<tr>"
-            + "".join(
-                f"<td>{esc(getattr(config, key, None))}</td>" for key, _ in columns
-            )
+            + "".join(f"<td>{esc(getattr(config, key, None))}</td>" for key, _ in columns)
             + "</tr>"
             for config in sorted(self.configurations, key=lambda c: c.id, reverse=True)
         )
         if not rows:
-            rows = (
-                f'<tr><td colspan="{len(columns) + 1}">'
-                + "<em>No configurations</em></td></tr>"
-            )
+            rows = f'<tr><td colspan="{len(columns) + 1}">' + "<em>No configurations</em></td></tr>"
 
         return (
             "<div>"

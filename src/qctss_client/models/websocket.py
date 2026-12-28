@@ -15,38 +15,24 @@ class WebSocketMessage(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-    type: str = Field(
-        description="Message type (status_update, error, auth_required, etc.)"
-    )
-    job_id: Optional[int] = Field(
-        default=None, description="Job ID for job-related messages"
-    )
+    type: str = Field(description="Message type (status_update, error, auth_required, etc.)")
+    job_id: Optional[int] = Field(default=None, description="Job ID for job-related messages")
     status: Optional[str] = Field(default=None, description="Job status")
     queue_position: Optional[int] = Field(default=None, description="Queue position")
     port_number: Optional[int] = Field(default=None, description="Port number")
     port_floor: Optional[str] = Field(default=None, description="Port floor")
     module_base_port: Optional[int] = Field(
         default=None,
-        description=(
-            "Qblox module base port (slot k -> module_base_port + k); null for non-Qblox"
-        ),
+        description=("Qblox module base port (slot k -> module_base_port + k); null for non-Qblox"),
     )
     progress: Optional[float] = Field(default=None, description="Job progress")
     estimated_completion: Optional[datetime] = Field(
         default=None, description="Estimated completion"
     )
-    created_at: Optional[datetime] = Field(
-        default=None, description="Job creation timestamp"
-    )
-    updated_at: Optional[datetime] = Field(
-        default=None, description="Last update timestamp"
-    )
-    job_start: Optional[datetime] = Field(
-        default=None, description="Job start timestamp"
-    )
-    timeout_at: Optional[datetime] = Field(
-        default=None, description="Job timeout timestamp"
-    )
+    created_at: Optional[datetime] = Field(default=None, description="Job creation timestamp")
+    updated_at: Optional[datetime] = Field(default=None, description="Last update timestamp")
+    job_start: Optional[datetime] = Field(default=None, description="Job start timestamp")
+    timeout_at: Optional[datetime] = Field(default=None, description="Job timeout timestamp")
     timestamp: Union[datetime, str] = Field(description="Message timestamp")
     error: Optional[str] = Field(default=None, description="Error message")
     code: Optional[str] = Field(default=None, description="Error code")

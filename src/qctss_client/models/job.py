@@ -27,22 +27,16 @@ class JobResponse(BaseModel):
     status: Optional[str] = Field(default=None, description="Job status")
 
     # New API format support - optional nested structure
-    job: Optional[dict[str, Any]] = Field(
-        default=None, description="Job details (new format)"
-    )
+    job: Optional[dict[str, Any]] = Field(default=None, description="Job details (new format)")
     job_threads: list[dict[str, Any]] = Field(
         default_factory=list, description="Job threads created"
     )
     total_requested_setups: Optional[int] = Field(
         default=None, description="Total requested QC setups"
     )
-    total_created_threads: Optional[int] = Field(
-        default=None, description="Total created threads"
-    )
+    total_created_threads: Optional[int] = Field(default=None, description="Total created threads")
     service_name: Optional[str] = Field(default=None, description="Service name")
-    token_info: Optional[dict[str, Any]] = Field(
-        default=None, description="Token information"
-    )
+    token_info: Optional[dict[str, Any]] = Field(default=None, description="Token information")
     thread_errors: Optional[list[dict[str, Any]]] = Field(
         default=None, description="Thread creation errors"
     )
@@ -76,9 +70,7 @@ class JobStatus(BaseModel):
     status: str = Field(
         description="Current job status (queued, running, completed, failed, cancelled)"
     )
-    user_id: Optional[int] = Field(
-        default=None, description="User ID who created the job"
-    )
+    user_id: Optional[int] = Field(default=None, description="User ID who created the job")
     queue_position: Optional[int] = Field(
         default=None, description="Position in queue (for queued jobs)"
     )
@@ -87,9 +79,7 @@ class JobStatus(BaseModel):
     )
     module_base_port: Optional[int] = Field(
         default=None,
-        description=(
-            "Qblox module base port (slot k -> module_base_port + k); null for non-Qblox"
-        ),
+        description=("Qblox module base port (slot k -> module_base_port + k); null for non-Qblox"),
     )
     progress: Optional[float] = Field(
         default=None, ge=0.0, le=100.0, description="Job progress percentage"
@@ -97,33 +87,15 @@ class JobStatus(BaseModel):
     estimated_completion: Optional[datetime] = Field(
         default=None, description="Estimated completion time"
     )
-    created_at: Optional[datetime] = Field(
-        default=None, description="Job creation timestamp"
-    )
-    updated_at: Optional[datetime] = Field(
-        default=None, description="Last update timestamp"
-    )
-    job_start: Optional[datetime] = Field(
-        default=None, description="Job start timestamp"
-    )
-    timeout_at: Optional[datetime] = Field(
-        default=None, description="Job timeout timestamp"
-    )
-    started_at: Optional[datetime] = Field(
-        default=None, description="Job start timestamp"
-    )
-    completed_at: Optional[datetime] = Field(
-        default=None, description="Job completion timestamp"
-    )
-    error_message: Optional[str] = Field(
-        default=None, description="Error message if job failed"
-    )
-    service_name: Optional[str] = Field(
-        default=None, description="Service used for this job"
-    )
-    qc_setup_list: Optional[list[str]] = Field(
-        default=None, description="QC setups used"
-    )
+    created_at: Optional[datetime] = Field(default=None, description="Job creation timestamp")
+    updated_at: Optional[datetime] = Field(default=None, description="Last update timestamp")
+    job_start: Optional[datetime] = Field(default=None, description="Job start timestamp")
+    timeout_at: Optional[datetime] = Field(default=None, description="Job timeout timestamp")
+    started_at: Optional[datetime] = Field(default=None, description="Job start timestamp")
+    completed_at: Optional[datetime] = Field(default=None, description="Job completion timestamp")
+    error_message: Optional[str] = Field(default=None, description="Error message if job failed")
+    service_name: Optional[str] = Field(default=None, description="Service used for this job")
+    qc_setup_list: Optional[list[str]] = Field(default=None, description="QC setups used")
 
     @property
     def is_terminal(self) -> bool:
